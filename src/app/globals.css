@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --bg-primary: #0f1419;
+  --bg-secondary: #151c23;
+  --bg-vignette: radial-gradient(
+    ellipse 85% 65% at 50% 0%,
+    rgba(32, 46, 58, 0.45) 0%,
+    rgba(15, 20, 25, 0.96) 68%,
+    #0b0f13 100%
+  );
+  --text-primary: #f4f7f6;
+  --text-muted: #7f918c;
+  --text-subtle: #586964;
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-bg-hover: rgba(255, 255, 255, 0.07);
+  --glass-border: rgba(255, 255, 255, 0.11);
+  --glass-highlight: rgba(255, 255, 255, 0.18);
+  --glass-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+  --pill-bg: rgba(255, 255, 255, 0.07);
+  --pill-border: rgba(255, 255, 255, 0.14);
+  --btn-primary-bg: #f4f7f6;
+  --btn-primary-text: #0f1419;
+  --cord-color: rgba(244, 247, 246, 0.42);
+  --bulb-color: #fde68a;
+  --bulb-glow: 0 0 16px rgba(253, 230, 138, 0.65);
+  --card-surface: #182028;
+  --timeline-line: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="light"] {
+  --bg-primary: #f3f2ee;
+  --bg-secondary: #e8e6e0;
+  --bg-vignette: radial-gradient(
+    ellipse 85% 65% at 50% 0%,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(243, 242, 238, 0.98) 70%,
+    #eae8e2 100%
+  );
+  --text-primary: #14171a;
+  --text-muted: #657570;
+  --text-subtle: #8b9a95;
+  --glass-bg: rgba(255, 255, 255, 0.64);
+  --glass-bg-hover: rgba(255, 255, 255, 0.82);
+  --glass-border: rgba(20, 23, 26, 0.1);
+  --glass-highlight: rgba(255, 255, 255, 0.95);
+  --glass-shadow: 0 20px 50px rgba(20, 23, 26, 0.08);
+  --pill-bg: rgba(20, 23, 26, 0.05);
+  --pill-border: rgba(20, 23, 26, 0.12);
+  --btn-primary-bg: #14171a;
+  --btn-primary-text: #f3f2ee;
+  --cord-color: rgba(20, 23, 26, 0.35);
+  --bulb-color: #14171a;
+  --bulb-glow: 0 4px 10px rgba(20, 23, 26, 0.18);
+  --card-surface: #ffffff;
+  --timeline-line: rgba(20, 23, 26, 0.14);
+}
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.micro-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.headline-tight {
+  letter-spacing: -0.04em;
+  line-height: 0.96;
+}
+
+/* Vertical ribbed door texture */
+.door-ribbed {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.06) 0px,
+    rgba(255, 255, 255, 0.06) 2px,
+    rgba(0, 0, 0, 0.14) 2px,
+    rgba(0, 0, 0, 0.14) 10px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
