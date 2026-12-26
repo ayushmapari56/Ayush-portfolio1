@@ -63,6 +63,7 @@ export function DoorsSection({
             <DoorCard
               key={door.slug}
               door={door}
+              doorIndex={idx}
               isHovered={isHovered}
               isEntering={isEntering}
               isOpen={isOpen}
@@ -116,6 +117,7 @@ export function DoorsSection({
 
 interface DoorCardProps {
   door: ServiceDoor;
+  doorIndex: number;
   isHovered: boolean;
   isEntering: boolean;
   isOpen: boolean;
@@ -129,6 +131,7 @@ interface DoorCardProps {
 
 function DoorCard({
   door,
+  doorIndex,
   isHovered,
   isEntering,
   isOpen,
@@ -162,6 +165,7 @@ function DoorCard({
       {/* Door Frame + 3D Perspective Container */}
       <motion.button
         type="button"
+        data-door-target={doorIndex}
         onClick={(e) => {
           const r = e.currentTarget.getBoundingClientRect();
           onSelect({

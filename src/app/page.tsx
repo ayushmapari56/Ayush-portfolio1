@@ -14,6 +14,7 @@ import {
   DoorPortalTransition,
   DoorRect,
 } from "@/components/DoorPortalTransition";
+import { PortraitToDoorsMorph } from "@/components/PortraitToDoorsMorph";
 import { SITE_CONTENT, ServiceSlug } from "@/data/content";
 
 export default function HomePage() {
@@ -202,6 +203,8 @@ export default function HomePage() {
         />
       ) : (
         <main>
+          <PortraitToDoorsMorph />
+
           <HeroSection
             onStartProject={() => handleSelectSection("contact")}
             onSeeWork={() => scrollToElement("doors")}

@@ -213,7 +213,10 @@ export function HeroSection({ onStartProject, onSeeWork }: HeroSectionProps) {
           transition={{ duration: 0.65, delay: 0.15 }}
           className="lg:col-span-5 relative flex items-center justify-center"
         >
-          <div className="relative w-[290px] sm:w-[350px] lg:w-[390px] aspect-[4/5] flex items-end justify-center">
+          <div
+            id="hero-portrait-anchor"
+            className="relative w-[290px] sm:w-[350px] lg:w-[390px] aspect-[4/5] flex items-end justify-center"
+          >
             {/* Soft aura behind portrait */}
             <div
               aria-hidden="true"
